@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-r from-indigo-500 to-purple-600 min-h-screen flex items-center justify-center">
+
+  <form id="form" class="bg-white/90 backdrop-blur-lg p-8 rounded-xl shadow-2xl w-96">
+    <h2 class="text-2xl font-bold text-center mb-6 text-gray-800">Student Registration</h2>
+
+    <div class="mb-3">
+      <input type="text" id="name" placeholder="Full Name"
+        class="w-full p-2 border rounded focus:ring-2 focus:ring-purple-400">
+      <small class="text-red-500 hidden">Only letters allowed</small>
+    </div>
+    <div class="mb-3">
+      <input type="text" id="email" placeholder="Email"
+        class="w-full p-2 border rounded focus:ring-2 focus:ring-purple-400">
+      <small class="text-red-500 hidden">Invalid email</small>
+    </div>
+    <div class="mb-3 relative">
+      <input type="password" id="password" placeholder="Password"
+        class="w-full p-2 border rounded focus:ring-2 focus:ring-purple-400">
+      <span onclick="togglePass()" 
+        class="absolute right-3 top-2 cursor-pointer text-sm text-gray-600">Show</span>
+      <div class="h-2 bg-gray-200 mt-2 rounded">
+        <div id="strengthBar" class="h-2 rounded"></div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <input type="password" id="confirm" placeholder="Confirm Password"
+        class="w-full p-2 border rounded focus:ring-2 focus:ring-purple-400">
+      <small class="text-red-500 hidden">Passwords do not match</small>
+    </div>
+    <div class="mb-3">
+      <input type="text" id="phone" placeholder="Phone Number"
+        class="w-full p-2 border rounded focus:ring-2 focus:ring-purple-400">
+      <small class="text-red-500 hidden">Invalid phone</small>
+    </div>
+    <select id="branch" class="w-full p-2 border mb-3 rounded">
+      <option value="">Select Branch</option>
+      <option>CSE</option>
+      <option>IT</option>
+      <option>Mechanical</option>
+    </select>
+    <button class="w-full bg-purple-600 text-white p-2 rounded hover:bg-purple-700 transition">
+      Register
+    </button>
+
+  </form>
+
+<script>
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const confirmInput = document.getElementById("confirm");
+const phoneInput = document.getElementById("phone");
+const strengthBar = document.getElementById("strengthBar");
+
+nameInput.addEventListener("input", () => {
+  const valid = /^[A-Za-z ]+$/.test(nameInput.value);
+  nameInput.nextElementSibling.classList.toggle("hidden", valid);
+});
+
+emailInput.addEventListener("input", () => {
+  const valid = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/.test(emailInput.value);
+  emailInput.nextElementSibling.classList.toggle("hidden", valid);
+});
+
+passwordInput.addEventListener("input", () => {
+  let val = passwordInput.value;
+  let strength = 0;
+
+  if (val.length > 5) strength++;
+  if (/[A-Z]/.test(val)) strength++;
+  if (/[0-9]/.test(val)) strength++;
+  if (/[^A-Za-z0-9]/.test(val)) strength++;
+
+  let colors = ["red", "orange", "yellow", "green"];
+  strengthBar.style.width = (strength * 25) + "%";
+  strengthBar.style.background = colors[strength - 1] || "transparent";
+});
+
+confirmInput.addEventListener("input", () => {
+  const match = passwordInput.value === confirmInput.value;
+  confirmInput.nextElementSibling.classList.toggle("hidden", match);
+});
+
+phoneInput.addEventListener("input", () => {
+  const valid = /^[0-9]{10}$/.test(phoneInput.value);
+  phoneInput.nextElementSibling.classList.toggle("hidden", valid);
+});
+
+function togglePass() {
+  passwordInput.type = passwordInput.type === "password" ? "text" : "password";
+}
+
+// Final submit
+document.getElementById("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  alert("✅ Successfully Registered!");
+});
+</script>
+
+</body>
+</html>
